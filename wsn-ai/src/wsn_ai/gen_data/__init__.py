@@ -18,7 +18,7 @@ def preprocessData():
     for env in ENVS:
         for file in FILES:
             for dataset in DATASETS:
-                df = pd.read_csv(PATH + dataset + "cleaned_data/" + env + "/" + file + ".csv", sep=',')
+                df = pd.read_csv(PATH + dataset  + env + "/" + file + ".csv", sep=',')
                 lastrow = []
                 # sanity checks
                 for index, row in df.iterrows():
@@ -28,11 +28,11 @@ def preprocessData():
                     if row["node"] is not lastrow["node"] or row["environment"] is not lastrow["environment"] or row["node"] != file:
                         print(row["node"] + ", " + file)
                         print("ERROR -- node or environment do not match at index:" + str(index))
-                        print("in file:" + dataset + "cleaned_data/" + env + "/" + file + ".csv")
+                        print("in file:" + dataset + env + "/" + file + ".csv")
                         print( )
                     lastrow = row
                 # end sanity
-                rssi = numpy.array([float(x.removesuffix("dBm")) for x in df["rssi"]])
+                rssi = numpy.array([float(x) for x in df["rssi"]])
                 lqi = numpy.array([float(x) for x in df["lqi"].to_list()])
 
                 # normalizing
